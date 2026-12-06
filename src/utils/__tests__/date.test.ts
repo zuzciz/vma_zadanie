@@ -1,4 +1,4 @@
-import { formatDate, getMonthRange, shiftMonth, todayString } from '../date';
+import { formatDate, formatMonthLabel, getMonthRange, shiftMonth, todayString } from '../date';
 
 describe('U3 getMonthRange', () => {
   it.each([
@@ -25,5 +25,13 @@ describe('U4 formatDate, todayString', () => {
   it('todayString má tvar RRRR-MM-DD a používa miestny čas', () => {
     expect(todayString()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(todayString(new Date(2026, 10, 3, 0, 30))).toBe('2026-11-03');
+  });
+});
+
+describe('formatMonthLabel', () => {
+  it('vráti slovenský názov mesiaca a rok', () => {
+    expect(formatMonthLabel('2026-11')).toBe('november 2026');
+    expect(formatMonthLabel('2027-01')).toBe('január 2027');
+    expect(formatMonthLabel('2026-05')).toBe('máj 2026');
   });
 });

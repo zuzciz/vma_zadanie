@@ -36,3 +36,24 @@ export function formatDate(date: string): string {
 export function todayString(now: Date = new Date()): string {
   return `${pad(now.getFullYear(), 4)}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
+
+const MONTH_NAMES = [
+  'január',
+  'február',
+  'marec',
+  'apríl',
+  'máj',
+  'jún',
+  'júl',
+  'august',
+  'september',
+  'október',
+  'november',
+  'december',
+];
+
+/** RRRR-MM -> „november 2026" (slovenský názov mesiaca, nezávislý od jazyka zariadenia). */
+export function formatMonthLabel(month: string): string {
+  const { year, m } = parseMonth(month);
+  return `${MONTH_NAMES[m - 1]} ${year}`;
+}
