@@ -320,4 +320,4 @@ Po každom testovaní sa vyplní tabuľka. Ak test neprejde, do poznámky sa zap
 | 06.12.2026 | 2ba6061 | iPhone, Expo Go | N5 | OK | po oprave pri šípke späť text „Späť“ |
 | 06.12.2026 | 2ba6061 | iPhone, Expo Go | N6 | OK | testované na iPhone (iOS) |
 | 06.12.2026 | 2ba6061 | počítač | U1–U8 | OK | npm test: 39/39 passed |
-| 06.12.2026 | xxxxxxx | iPhone, Expo Go | T3.
+| 06.12.2026 | 67979a9 | iPhone, Expo Go | T3.1-5 | OK | zoznam je rozdelený podľa mesiacov s nadpisom a súčtom |
