@@ -223,7 +223,7 @@ Dolná lišta s dvoma záložkami:
 
 | Obrazovka | Účel | User stories |
 |---|---|---|
-| **Výdavky** (záložka) | Zoznam výdavkov od najnovšieho, tlačidlo „Pridať", prázdny stav „Zatiaľ nemáš žiadne výdavky" | 3.1 |
+| **Výdavky** (záložka) | Zoznam výdavkov od najnovšieho rozdelený podľa mesiacov (nadpis mesiaca so súčtom, `SectionList`), tlačidlo „Pridať", prázdny stav „Zatiaľ nemáš žiadne výdavky" | 3.1 |
 | **Prehľad** (záložka) | Prepínač „Mesiac" / „Rok" v hlavičke (predvolene „Mesiac"). Mesiac: mesačný súčet, prepínanie mesiacov, kruhový graf s legendou. Rok: ročný súčet, prepínanie rokov, stĺpcový graf po mesiacoch s legendou | 4.1, 4.2, 4.3 |
 | **Nový / upraviť výdavok** | Formulár so sumou, dátumom, kategóriou a poznámkou; pri úprave aj tlačidlo „Zmazať" s potvrdením | 1.1 – 1.3, 3.2, 3.3 |
 | **Nová kategória** | Dialóg alebo malá obrazovka s jedným poľom na názov | 2.2 |

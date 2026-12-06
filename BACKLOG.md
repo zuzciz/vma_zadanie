@@ -104,6 +104,7 @@ Každá user story má akceptačné kritériá (AK) a funkčné testy (T…), kt
   - AK2: Pri každom výdavku je suma v eurách (napríklad 12,50 €), dátum, názov kategórie a poznámka, ak ju má.
   - AK3: Keď nie sú žiadne výdavky, zobrazí sa text „Zatiaľ nemáš žiadne výdavky" a tlačidlo „Pridať".
   - AK4: Po pridaní, úprave alebo zmazaní výdavku sa zoznam aktualizuje bez reštartu aplikácie.
+  - AK5: Zoznam je rozdelený podľa mesiacov. Každý mesiac má nadpis s názvom mesiaca (napríklad „December 2026") a súčtom výdavkov za tento mesiac.
 - Testy (unit test: U2):
 
 | ID | Overuje | Predpoklad | Kroky | Očakávaný výsledok |
@@ -112,6 +113,7 @@ Každá user story má akceptačné kritériá (AK) a funkčné testy (T…), kt
 | T3.1-2 | AK1 | – | Pridať výdavok A a hneď po ňom výdavok B, oba s dnešným dátumom | B je v zozname nad A |
 | T3.1-3 | AK3 | Čisté dáta | Otvoriť záložku Výdavky | Zobrazí sa text „Zatiaľ nemáš žiadne výdavky" a tlačidlo „Pridať" |
 | T3.1-4 | AK2, AK4 | – | Pridať výdavok 7,5 €, Doprava, poznámka `Vlak na pretek` | Bez reštartu je v zozname: 7,50 €, dátum, Doprava, Vlak na pretek |
+| T3.1-5 | AK5 | Výdavky v novembri 35 € a 70 € a v decembri 60 € | Otvoriť záložku Výdavky | Nad decembrovými výdavkami je nadpis „December 2026" so súčtom 60,00 €, nad novembrovými „November 2026" so súčtom 105,00 € |
 
 **User story 3.2:** Ako športovec chcem upraviť výdavok, aby som mohla opraviť preklep v sume alebo kategórii.
 - Tasks: otvorenie výdavku zo zoznamu, formulár predvyplnený existujúcimi údajmi, uloženie zmien
@@ -318,3 +320,4 @@ Po každom testovaní sa vyplní tabuľka. Ak test neprejde, do poznámky sa zap
 | 06.12.2026 | 2ba6061 | iPhone, Expo Go | N5 | OK | po oprave pri šípke späť text „Späť“ |
 | 06.12.2026 | 2ba6061 | iPhone, Expo Go | N6 | OK | testované na iPhone (iOS) |
 | 06.12.2026 | 2ba6061 | počítač | U1–U8 | OK | npm test: 39/39 passed |
+| 06.12.2026 | xxxxxxx | iPhone, Expo Go | T3.

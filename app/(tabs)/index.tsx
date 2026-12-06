@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ExpenseListRow } from '../../src/components/ExpenseListRow';
@@ -10,6 +10,25 @@ import { getExpenses, getMonthTotal } from '../../src/repositories';
 import { cardShadow, colors, heroGradient, radius } from '../../src/theme';
 import { ExpenseListItem } from '../../src/types';
 import { formatAmount, formatMonthLabel, todayString } from '../../src/utils';
+
+type MonthSection = { title: string; totalCents: number; data: ExpenseListItem[] };
+
+/** Rozdelí zoznam (už zoradený od najnovšieho) na mesiace s nadpisom a súčtom mesiaca. */
+function groupByMonth(expenses: ExpenseListItem[]): MonthSection[] {
+  const sections: MonthSection[] = [];
+  let currentKey = '';
+  for (const e of expenses) {
+    const key = e.date.slice(0, 7);
+    if (key !== currentKey) {
+      sections.push({ title: formatMonthLabel(key), totalCents: 0, data: [] });
+      currentKey = key;
+    }
+    const section = sections[sections.length - 1];
+    section.data.push(e);
+    section.totalCents += e.amountCents;
+  }
+  return sections;
+}
 
 export default function ExpensesScreen() {
   const router = useRouter();
@@ -96,11 +115,20 @@ export default function ExpensesScreen() {
   return (
     <View style={styles.container}>
       {hero}
-      <FlatList
-        data={expenses}
+      <SectionList
+        sections={groupByMonth(expenses)}
         keyExtractor={(e) => String(e.id)}
         contentContainerStyle={styles.list}
-        ListHeaderComponent={<Text style={styles.sectionTitle}>Posledné výdavky</Text>}
+        stickySectionHeadersEnabled
+        renderSectionHeader={({ section }) => (
+          <View style={styles.monthHeader}>
+            <View style={styles.monthBadge}>
+              <MaterialCommunityIcons name="calendar-month" size={16} color={colors.primary} />
+              <Text style={styles.monthTitle}>{section.title}</Text>
+            </View>
+            <Text style={styles.monthTotal}>{formatAmount(section.totalCents)}</Text>
+          </View>
+        )}
         renderItem={({ item }) => (
           <ExpenseListRow
             item={item}
@@ -132,15 +160,26 @@ const styles = StyleSheet.create({
   heroTotal: { fontSize: 34, fontWeight: '800', color: colors.white, marginTop: 2 },
   heroDecoration: { position: 'absolute', right: -10, bottom: -20 },
   list: { paddingTop: 16, paddingBottom: 100 },
-  sectionTitle: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.muted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    marginHorizontal: 20,
-    marginBottom: 10,
+  monthHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 8,
+    backgroundColor: colors.background,
   },
+  monthBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.sky,
+    borderRadius: 999,
+    paddingVertical: 5,
+    paddingHorizontal: 12,
+  },
+  monthTitle: { fontSize: 14, fontWeight: '700', color: colors.primaryDark, textTransform: 'capitalize' },
+  monthTotal: { fontSize: 14, fontWeight: '700', color: colors.muted },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18, padding: 24 },
   emptyIcon: {
     width: 110,
