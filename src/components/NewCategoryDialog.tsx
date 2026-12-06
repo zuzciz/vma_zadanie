@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -11,6 +12,7 @@ import {
 } from 'react-native';
 
 import { addCategory, ValidationError } from '../repositories';
+import { cardShadow, colors, radius } from '../theme';
 import { Category } from '../types';
 
 type Props = {
@@ -44,7 +46,10 @@ export function NewCategoryDialog({ onClose, onAdded }: Props) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.sheet}>
-          <Text style={styles.title}>Nová kategória</Text>
+          <View style={styles.titleRow}>
+            <MaterialCommunityIcons name="tag-plus" size={24} color={colors.primary} />
+            <Text style={styles.title}>Nová kategória</Text>
+          </View>
           <TextInput
             style={styles.input}
             value={name}
@@ -53,6 +58,7 @@ export function NewCategoryDialog({ onClose, onAdded }: Props) {
               setError(null);
             }}
             placeholder="Názov kategórie"
+            placeholderTextColor={colors.muted}
             accessibilityLabel="Názov kategórie"
             autoFocus
             maxLength={60}
@@ -80,30 +86,33 @@ export function NewCategoryDialog({ onClose, onAdded }: Props) {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: 'rgba(11,37,69,0.55)',
     justifyContent: 'center',
     padding: 24,
   },
-  sheet: { backgroundColor: '#fff', borderRadius: 12, padding: 16, gap: 8 },
-  title: { fontSize: 18, fontWeight: '600' },
+  sheet: { backgroundColor: colors.card, borderRadius: radius.lg, padding: 18, gap: 10, ...cardShadow },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  title: { fontSize: 19, fontWeight: '800', color: colors.navy },
   input: {
     borderWidth: 1,
-    borderColor: '#bbb',
-    borderRadius: 8,
+    borderColor: colors.border,
+    borderRadius: radius.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,
+    color: colors.text,
+    backgroundColor: colors.background,
   },
-  error: { color: '#c62828', fontSize: 14 },
+  error: { color: colors.danger, fontSize: 14, fontWeight: '600' },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 12, marginTop: 8 },
   cancel: { paddingVertical: 10, paddingHorizontal: 14 },
-  cancelText: { fontSize: 16, color: '#666' },
+  cancelText: { fontSize: 16, color: colors.muted, fontWeight: '600' },
   save: {
-    backgroundColor: '#208AEF',
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: radius.pill,
     paddingVertical: 10,
-    paddingHorizontal: 18,
+    paddingHorizontal: 22,
   },
-  saveText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  saveText: { color: colors.white, fontSize: 16, fontWeight: '700' },
   disabled: { opacity: 0.6 },
 });

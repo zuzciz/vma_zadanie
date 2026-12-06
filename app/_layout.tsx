@@ -1,7 +1,9 @@
 import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { getDb } from '../src/db';
+import { colors } from '../src/theme';
 
 export default function RootLayout() {
   // Otvorí databázu a spustí migrácie hneď pri štarte appky.
@@ -10,10 +12,20 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="expense/new" options={{ title: 'Nový výdavok' }} />
-      <Stack.Screen name="expense/[id]" options={{ title: 'Upraviť výdavok' }} />
-    </Stack>
+    <>
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.navy },
+          headerTintColor: colors.white,
+          headerTitleStyle: { fontWeight: '700' },
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="expense/new" options={{ title: 'Nový výdavok' }} />
+        <Stack.Screen name="expense/[id]" options={{ title: 'Upraviť výdavok' }} />
+      </Stack>
+    </>
   );
 }

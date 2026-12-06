@@ -176,6 +176,32 @@ Parameter `month` je text vo formáte RRRR-MM (napríklad `"2026-11"`).
 - **Prázdny stav:** Podľa rozhodnutia v `SPEC.md` sa pri mesiaci bez výdavkov namiesto grafu zobrazí text „V tomto mesiaci nemáš žiadne výdavky".
 - **Prepínanie mesiacov:** Po zmene mesiaca sa graf aj mesačný súčet načítajú znova.
 
+## Vzhľad
+
+- **Farby a štýly:** sú na jednom mieste v `src/theme/`. Prevládajú odtiene modrej: tmavomodrá `#0B2545`, modrá `#1E6FD9`, svetlomodrá `#5AA9F0` a pozadie `#F2F7FD`. Zlatá `#F2A541` slúži ako doplnková farba.
+- **Hlavičky záložiek:** záložky Výdavky a Prehľad majú hlavičku s modrým prechodom (expo-linear-gradient) a športovou ikonou. Hlavička záložky Výdavky ukazuje súčet aktuálneho mesiaca.
+- **Ikony:** používajú sa ikony `@expo/vector-icons` (MaterialCommunityIcons). Každá základná kategória má športovú ikonu:
+
+  | Kategória | Ikona |
+  |---|---|
+  | Vybavenie | teniska |
+  | Štartovné a súťaže | pohár |
+  | Tréner a tréningy | píšťalka |
+  | Členské a poplatky | preukaz |
+  | Doprava | auto |
+  | Ubytovanie | posteľ |
+  | Strava a doplnky | jablko |
+  | Zdravie a regenerácia | srdce s pulzom |
+  | Iné | tri bodky |
+
+  Vlastné kategórie majú ikonu štítka. Ikona sa zobrazuje vo farbe kategórie v zozname, vo výbere kategórie aj v legende grafu.
+- **Prvky obrazoviek:**
+  - výdavky v zozname sú karty s jemným tieňom,
+  - tlačidlá majú zaoblený tvar,
+  - graf je medzikružie (donut) so súčtom v strede,
+  - pri každej položke legendy je vodorovný pruh s podielom.
+- **Paleta grafu:** má 16 farieb. Prvých 9 patrí základným kategóriám, ďalšie dostanú vlastné kategórie.
+
 ## Obrazovky a navigácia
 
 Dolná lišta s dvoma záložkami:
