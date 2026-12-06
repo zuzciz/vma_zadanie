@@ -50,7 +50,12 @@ export default function ExpensesScreen() {
       <FlatList
         data={expenses}
         keyExtractor={(e) => String(e.id)}
-        renderItem={({ item }) => <ExpenseListRow item={item} />}
+        renderItem={({ item }) => (
+          <ExpenseListRow
+            item={item}
+            onPress={() => router.push({ pathname: '/expense/[id]', params: { id: String(item.id) } })}
+          />
+        )}
       />
     </View>
   );

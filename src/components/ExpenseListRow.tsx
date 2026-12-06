@@ -1,19 +1,25 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ExpenseListItem } from '../types';
 import { formatAmount, formatDate } from '../utils';
 
 /** Jeden riadok zoznamu: suma, dátum, názov kategórie a poznámka (ak existuje). */
-export function ExpenseListRow({ item }: { item: ExpenseListItem }) {
+export function ExpenseListRow({
+  item,
+  onPress,
+}: {
+  item: ExpenseListItem;
+  onPress?: () => void;
+}) {
   return (
-    <View style={styles.row}>
+    <Pressable accessibilityRole="button" style={styles.row} onPress={onPress}>
       <View style={styles.top}>
         <Text style={styles.amount}>{formatAmount(item.amountCents)}</Text>
         <Text style={styles.date}>{formatDate(item.date)}</Text>
       </View>
       <Text style={styles.category}>{item.categoryName}</Text>
       {item.note ? <Text style={styles.note}>{item.note}</Text> : null}
-    </View>
+    </Pressable>
   );
 }
 

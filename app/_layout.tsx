@@ -13,6 +13,7 @@ export default function RootLayout() {
     <Stack>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="expense/new" options={{ title: 'Nový výdavok' }} />
+      <Stack.Screen name="expense/[id]" options={{ title: 'Upraviť výdavok' }} />
     </Stack>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -11,11 +12,22 @@ import {
 
 import { getCategories, MAX_NOTE_LENGTH, ValidationError } from '../repositories';
 import { Category } from '../types';
-import { parseAmount, todayString } from '../utils';
+import { formatAmount, parseAmount, todayString } from '../utils';
 import { CategoryPicker } from './CategoryPicker';
 import { DateField } from './DateField';
 
+export type ExpenseFormValues = {
+  amountCents: number;
+  date: string;
+  categoryId: number;
+  note: string | null;
+};
+
 type Props = {
+  /** Predvyplnené hodnoty pri úprave existujúceho výdavku. */
+  initialValues?: ExpenseFormValues;
+  /** Ak je zadané (len pri úprave), formulár zobrazí tlačidlo „Zmazať“ s potvrdením. */
+  onDelete?: () => Promise<void>;
   /** Zavolá sa s hodnotami z formulára, keď prešla validácia v UI. */
   onSubmit: (values: {
     amountCents: number;
@@ -26,12 +38,14 @@ type Props = {
 };
 
 /** Formulár výdavku: suma, dátum, kategória, poznámka a tlačidlo „Uložiť". */
-export function ExpenseForm({ onSubmit }: Props) {
+export function ExpenseForm({ onSubmit, initialValues, onDelete }: Props) {
   const [categories, setCategories] = useState<Category[]>([]);
-  const [amount, setAmount] = useState('');
-  const [date, setDate] = useState(todayString());
-  const [categoryId, setCategoryId] = useState<number | null>(null);
-  const [note, setNote] = useState('');
+  const [amount, setAmount] = useState(
+    initialValues ? formatAmount(initialValues.amountCents).replace(' €', '') : ''
+  );
+  const [date, setDate] = useState(initialValues?.date ?? todayString());
+  const [categoryId, setCategoryId] = useState<number | null>(initialValues?.categoryId ?? null);
+  const [note, setNote] = useState(initialValues?.note ?? '');
   const [amountError, setAmountError] = useState<string | null>(null);
   const [categoryError, setCategoryError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -63,6 +77,26 @@ export function ExpenseForm({ onSubmit }: Props) {
       setFormError(e instanceof ValidationError ? e.message : 'Výdavok sa nepodarilo uložiť');
       setSaving(false);
     }
+  };
+
+  const confirmDelete = () => {
+    if (!onDelete || saving) return;
+    Alert.alert('Zmazať výdavok?', 'Výdavok sa trvale odstráni.', [
+      { text: 'Zrušiť', style: 'cancel' },
+      {
+        text: 'Zmazať',
+        style: 'destructive',
+        onPress: async () => {
+          setSaving(true);
+          try {
+            await onDelete();
+          } catch {
+            setFormError('Výdavok sa nepodarilo zmazať');
+            setSaving(false);
+          }
+        },
+      },
+    ]);
   };
 
   return (
@@ -117,6 +151,17 @@ export function ExpenseForm({ onSubmit }: Props) {
         >
           <Text style={styles.buttonText}>Uložiť</Text>
         </Pressable>
+
+        {onDelete && (
+          <Pressable
+            accessibilityRole="button"
+            style={[styles.deleteButton, saving && styles.buttonDisabled]}
+            onPress={confirmDelete}
+            disabled={saving}
+          >
+            <Text style={styles.deleteButtonText}>Zmazať</Text>
+          </Pressable>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -145,5 +190,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonDisabled: { opacity: 0.6 },
+  deleteButton: {
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: '#c62828',
+    borderRadius: 8,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  deleteButtonText: { color: '#c62828', fontSize: 16, fontWeight: '600' },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
 });
