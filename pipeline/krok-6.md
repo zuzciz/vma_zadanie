@@ -1,7 +1,7 @@
 # Krok 6 – Vlastné kategórie
 
 **Návrh:** [DESIGN.md](../DESIGN.md), časť „Poradie implementácie", krok 6 (user story 2.2)
-**Base:** `22c3e26`
+**Base:** `628a560`
 
 ## Zhrnutie zmeny
 Vo výbere kategórie je možnosť „+ Nová kategória", ktorá otvorí dialóg `NewCategoryDialog` s jedným poľom. Uloženie volá `addCategory`, chyby validácie („Zadaj názov kategórie", „Kategória už existuje") sa zobrazia v dialógu. Nová kategória sa hneď nastaví vo formulári ako vybraná.

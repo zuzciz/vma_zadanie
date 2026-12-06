@@ -1,7 +1,7 @@
 # Krok 4 – Formulár nového výdavku a zoznam výdavkov
 
 **Návrh:** [DESIGN.md](../DESIGN.md), časť „Poradie implementácie", krok 4 (user stories 1.1, 1.2, 1.3, 2.1, 3.1)
-**Base:** `6e97119`
+**Base:** `a3e95ab`
 
 ## Zhrnutie zmeny
 Záložka Výdavky so zoznamom (`FlatList`, prázdny stav, tlačidlo „Pridať", načítanie pri každom zobrazení). Obrazovka `app/expense/new.tsx` s formulárom: suma, dátum (systémový výber, predvolene dnes, DD.MM.RRRR), kategória (výber zo zoznamu), poznámka (max. 200 znakov), validácia so slovenskými hláškami. Pridaná závislosť `@react-native-community/datetimepicker` 9.2.1 (verzia pre SDK 58).

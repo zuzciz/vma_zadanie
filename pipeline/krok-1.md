@@ -1,7 +1,7 @@
 # Krok 1 – Expo projekt, databáza, Jest
 
 **Návrh:** [DESIGN.md](../DESIGN.md), časť „Poradie implementácie", krok 1
-**Base:** `00c3232`
+**Base:** `8b7b23c`
 
 ## Zhrnutie zmeny
 Expo projekt (SDK 58, Expo Router, TypeScript), dve záložky Výdavky a Prehľad (zatiaľ iba nadpis), databáza `vydavky.db` cez `getDb()`, migrácia v1 (tabuľky `categories`, `expenses`, index na `expenses.date`, 9 základných kategórií), typy v `src/types/`, Jest (jest-expo), ESLint a skripty `test`, `typecheck`, `lint`.

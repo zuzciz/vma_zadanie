@@ -31,6 +31,7 @@
 - `SPEC.md`: špecifikácia a rozhodnutia
 - `BACKLOG.md`: user stories s akceptačnými kritériami a testami
 - `DESIGN.md`: dátový model, API, obrazovky, štruktúra projektu
+- `pipeline/`: priebeh implementácie cez pipeline `/implement` (implementer → verifier), jeden súbor na každý krok
 
 ## Spustenie
 
@@ -41,7 +42,7 @@ npx expo start
 
 V telefóne otvoriť aplikáciu Expo Go a naskenovať QR kód z terminálu (telefón a počítač musia byť na rovnakej Wi-Fi).
 
-Unit testy: `npx jest`
+Unit testy: `npm test`
 
 Pozor: dáta sú uložené iba v Expo Go v telefóne. Po vymazaní dát alebo odinštalovaní Expo Go sa výdavky stratia.
 

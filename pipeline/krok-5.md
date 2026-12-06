@@ -1,7 +1,7 @@
 # Krok 5 – Úprava a mazanie výdavku
 
 **Návrh:** [DESIGN.md](../DESIGN.md), časť „Poradie implementácie", krok 5 (user stories 3.2, 3.3)
-**Base:** `4377391`
+**Base:** `6e6ffc6`
 
 ## Zhrnutie zmeny
 Klepnutím na výdavok v zozname sa otvorí `app/expense/[id].tsx` s predvyplneným formulárom. Uloženie volá `updateExpense`, tlačidlo „Zmazať" (len pri existujúcom výdavku) otvorí potvrdenie „Zmazať výdavok?" s možnosťami „Zrušiť" a „Zmazať". Neexistujúci výdavok zobrazí „Výdavok sa nenašiel".

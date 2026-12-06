@@ -1,7 +1,7 @@
 # Krok 3 – Dátová vrstva
 
 **Návrh:** [DESIGN.md](../DESIGN.md), časť „Poradie implementácie", krok 3
-**Base:** `feeb946`
+**Base:** `9c61e21`
 
 ## Zhrnutie zmeny
 Funkcie dátovej vrstvy v `src/repositories/` podľa tabuliek „Rozhranie dátovej vrstvy (API)": `getCategories`, `addCategory`, `addExpense`, `getExpenses`, `getExpense`, `updateExpense`, `deleteExpense`, `getMonthTotal`, `getTotalsByCategory`. Navyše testy, ktoré spúšťajú skutočné SQL nad `node:sqlite`.

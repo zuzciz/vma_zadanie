@@ -1,7 +1,7 @@
 # Krok 7 – Prehľad za mesiac a podľa kategórií
 
 **Návrh:** [DESIGN.md](../DESIGN.md), časť „Poradie implementácie", krok 7 (user stories 4.1, 4.2)
-**Base:** `a10087f`
+**Base:** `a1671ea`
 
 ## Zhrnutie zmeny
 Záložka Prehľad: názov mesiaca („november 2026") so šípkami ‹ ›, mesačný súčet, kruhový graf `CategoryPieChart` (react-native-gifted-charts) s legendou (farba, názov, suma, percento) alebo text „V tomto mesiaci nemáš žiadne výdavky". Údaje sa načítajú pri každom zobrazení záložky a pri zmene mesiaca. Pridané závislosti `react-native-gifted-charts`, `react-native-svg` 15.16.0, `expo-linear-gradient` ~58.0.4 (verzie pre SDK 58).

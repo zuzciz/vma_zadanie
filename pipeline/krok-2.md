@@ -1,7 +1,7 @@
 # Krok 2 – Pomocné funkcie a unit testy U1–U6
 
 **Návrh:** [DESIGN.md](../DESIGN.md), časť „Poradie implementácie", krok 2
-**Base:** `1a9f46d`
+**Base:** `177b3b1`
 
 ## Zhrnutie zmeny
 Pomocné funkcie v `src/utils/`: `parseAmount`, `formatAmount`, `getMonthRange`, `shiftMonth`, `formatDate`, `todayString`, `calcPercentages`, `validateCategoryName`, a unit testy U1–U6 z `BACKLOG.md` v `src/utils/__tests__/`.
