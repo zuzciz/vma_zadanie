@@ -50,6 +50,8 @@ export function DateField({ value, onChange }: Props) {
           display={Platform.OS === 'ios' ? 'inline' : 'default'}
           onChange={handleChange}
           accentColor={colors.primary}
+          themeVariant="light"
+          textColor={colors.text}
         />
       )}
     </>
