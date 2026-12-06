@@ -2,16 +2,20 @@ import { useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Category } from '../types';
+import { NewCategoryDialog } from './NewCategoryDialog';
 
 type Props = {
   categories: Category[];
   selectedId: number | null;
   onSelect: (id: number) => void;
+  /** Zavolá sa po pridaní vlastnej kategórie cez „+ Nová kategória“. */
+  onCategoryAdded: (category: Category) => void;
 };
 
 /** Pole „Kategória": po klepnutí otvorí výber so všetkými kategóriami. */
-export function CategoryPicker({ categories, selectedId, onSelect }: Props) {
+export function CategoryPicker({ categories, selectedId, onSelect, onCategoryAdded }: Props) {
   const [open, setOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
   const selected = categories.find((c) => c.id === selectedId);
 
   return (
@@ -52,12 +56,31 @@ export function CategoryPicker({ categories, selectedId, onSelect }: Props) {
                 </Pressable>
               )}
             />
+            <Pressable
+              accessibilityRole="button"
+              style={styles.option}
+              onPress={() => {
+                setOpen(false);
+                setDialogOpen(true);
+              }}
+            >
+              <Text style={styles.newCategory}>+ Nová kategória</Text>
+            </Pressable>
             <Pressable style={styles.option} onPress={() => setOpen(false)}>
               <Text style={styles.cancel}>Zrušiť</Text>
             </Pressable>
           </View>
         </Pressable>
       </Modal>
+      {dialogOpen && (
+        <NewCategoryDialog
+          onClose={() => setDialogOpen(false)}
+          onAdded={(category) => {
+            setDialogOpen(false);
+            onCategoryAdded(category);
+          }}
+        />
+      )}
     </>
   );
 }
@@ -83,5 +106,6 @@ const styles = StyleSheet.create({
   title: { fontSize: 18, fontWeight: '600', marginBottom: 8, paddingHorizontal: 8 },
   option: { paddingVertical: 12, paddingHorizontal: 8 },
   active: { fontWeight: '700', color: '#208AEF' },
+  newCategory: { fontSize: 16, fontWeight: '600', color: '#208AEF' },
   cancel: { fontSize: 16, color: '#666' },
 });

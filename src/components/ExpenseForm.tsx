@@ -127,6 +127,11 @@ export function ExpenseForm({ onSubmit, initialValues, onDelete }: Props) {
             setCategoryId(id);
             setCategoryError(null);
           }}
+          onCategoryAdded={(category) => {
+            setCategories((prev) => [...prev, category]);
+            setCategoryId(category.id);
+            setCategoryError(null);
+          }}
         />
         {categoryError && <Text style={styles.error}>{categoryError}</Text>}
 
