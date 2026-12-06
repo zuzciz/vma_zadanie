@@ -40,7 +40,7 @@ Každá user story má akceptačné kritériá (AK) a funkčné testy (T…), kt
 
 | ID | Overuje | Predpoklad | Kroky | Očakávaný výsledok |
 |---|---|---|---|---|
-| T1.2-1 | AK1, AK4 | – | Výdavky → „Pridať" | V poli dátum je 24.11.2026 |
+| T1.2-1 | AK1, AK4 | – | Výdavky → „Pridať" | V poli dátum je dnešný dátum. |
 | T1.2-2 | AK2, AK3 | – | „Pridať" → klepnúť na dátum → zvoliť 3.11.2026 → suma `15`, kategória → „Uložiť" | Výdavok je v zozname s dátumom 03.11.2026 |
 | T1.2-3 | AK3 | – | Pridať výdavok s dátumom 10.12.2026 (budúci) | Výdavok sa uloží s dátumom 10.12.2026 |
 
@@ -256,4 +256,65 @@ Po každom testovaní sa vyplní tabuľka. Ak test neprejde, do poznámky sa zap
 
 | Dátum | Verzia (commit) | Zariadenie | ID testu | Výsledok (OK / chyba) | Poznámka |
 |---|---|---|---|---|---|
-| | | | | | |
+| 05.12.2026 | 586cfc2 | iPhone, Expo Go | T1.2-1 | OK | Formulár „Nový výdavok“ mal predvyplnený dnešný dátum 06.12.2026 |
+| 05.12.2026 | 586cfc2 | iPhone, Expo Go | T1.2-2 | chyba | V kalendári neboli vidieť dátumy (tmavý režim telefónu, biely text na bielom pozadí). Opravené v 2ba6061 (appka vždy vo svetlom režime), treba zopakovať |
+| 05.12.2026 | 586cfc2 | iPhone, Expo Go | N5 | chyba | Pri šípke späť vo formulári bol text „(tabs)“. Opravené v 2ba6061 (text „Späť“), treba zopakovať |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.1-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.1-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.1-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.1-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.1-5 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.1-6 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.1-7 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.2-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.2-2 | OK | dátumy v kalendári sú po oprave čitateľné |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.2-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.3-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.3-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T1.3-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.1-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.1-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.1-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.1-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.2-1 | OK | dialóg sa na iPhone otvoril správne |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.2-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.2-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.2-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T2.2-5 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.1-1 | OK | testované s dátumami 1.12., 5.12. a 3.12.2026 |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.1-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.1-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.1-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.2-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.2-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.2-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.2-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.2-5 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.3-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.3-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T3.3-3 | OK | testované na decembri |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.1-1 | OK | aktuálny mesiac: december 2026 |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.1-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.1-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.1-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.1-5 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.1-6 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.2-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.2-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.2-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.2-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.2-5 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.2-6 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.3-1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.3-2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.3-3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.3-4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.3-5 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | T4.3-6 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | N1 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | N2 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | N3 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | N4 | OK |  |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | N5 | OK | po oprave pri šípke späť text „Späť“ |
+| 06.12.2026 | 2ba6061 | iPhone, Expo Go | N6 | OK | testované na iPhone (iOS) |
+| 06.12.2026 | 2ba6061 | počítač | U1–U8 | OK | npm test: 39/39 passed |
