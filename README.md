@@ -14,6 +14,9 @@
   Prehľadný zoznam od najnovšieho. Výdavok môžem otvoriť, upraviť alebo zmazať.
 - Prehľad
   Súčet za vybraný mesiac a rozdelenie podľa kategórií (kruhový graf rozdelenia výdavkov podľa kategórií).
+  Ročný prehľad: stĺpcový graf výdavkov po mesiacoch, stĺpce sú farebne rozdelené podľa kategórií.
+- Vzhľad
+  Odtiene modrej, športové ikony pri kategóriách (teniska, pohár, píšťalka…), výdavky ako karty.
 
 ## Čo v MVP nebude (non-goals)
 - Fotenie bločkov a automatické čítanie (OCR). Dôvod: Je to technicky náročné a nie je potrebné na vyriešenie hlavného problému. Sumu viem zadať ručne.
@@ -25,7 +28,7 @@
 - Zverejnenie aplikácie na internete. Dôvod: Aplikácia je zatiaľ len školský projekt a beží len u mňa.
 - Opakované výdavky. Dôvod: Mesačné členské viem zapísať aj ručne raz za mesiac.
 - Mazanie a premenovanie kategórií. Dôvod: Netreba riešiť, čo sa stane s výdavkami zmazanej kategórie.
-- Prehľad za sezónu alebo rok a rozdelenie podľa športu. Dôvod: Na hlavný problém stačí mesačný prehľad.
+- Prehľad za sezónu (napríklad september – jún) a rozdelenie podľa športu. Dôvod: Na hlavný problém stačí mesačný a ročný prehľad.
 
 ## Dokumenty projektu
 - `SPEC.md`: špecifikácia a rozhodnutia
@@ -51,6 +54,7 @@ Pozor: dáta sú uložené iba v Expo Go v telefóne. Po vymazaní dát alebo od
 - Rozhranie: React Native + TypeScript (obrazovky aplikácie)
 - Zostavenie a spustenie: Expo (aplikáciu testujem priamo v telefóne cez Expo Go)
 - Lokálna databáza: SQLite cez expo-sqlite (výdavky a kategórie uložené v telefóne)
-- Graf prehľadu: knižnica react-native-gifted-charts (kruhový graf)
+- Grafy prehľadu: knižnica react-native-gifted-charts (kruhový a stĺpcový graf)
+- Ikony: @expo/vector-icons (MaterialCommunityIcons)
 - Testy: Jest (jest-expo) na unit testy pomocných funkcií
 - Nástroje: VS Code, Node.js, Git + GitHub (písanie kódu a verzie projektu)

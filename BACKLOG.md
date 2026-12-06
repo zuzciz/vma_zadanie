@@ -186,6 +186,27 @@ Každá user story má akceptačné kritériá (AK) a funkčné testy (T…), kt
 | T4.2-5 | AK2, AK3 | Čisté dáta, v novembri 3 výdavky po 10 € v troch rôznych kategóriách | Otvoriť Prehľad | Každá kategória má 33 % (spolu 99 % kvôli zaokrúhleniu), súčet súm je 30,00 € |
 | T4.2-6 | AK1 | Dáta z T4.2-1 | Pozrieť legendu | Kategórie bez výdavkov v novembri (napríklad Ubytovanie) v legende nie sú |
 
+**User story 4.3:** Ako športovec chcem vidieť ročný prehľad výdavkov po mesiacoch v stĺpcovom grafe farebne rozdelenom podľa kategórií, aby som videla, v ktorých mesiacoch a na čo míňam najviac.
+- Tasks: SQL dotaz so zoskupením podľa mesiaca a kategórie, prepínač Mesiac / Rok v Prehľade, prepínanie rokov, skladaný stĺpcový graf (stacked bar chart), legenda za rok, prázdny stav.
+- Akceptačné kritériá:
+  - AK1: V Prehľade je prepínač „Mesiac" / „Rok". Po otvorení záložky je zvolený „Mesiac" a mesačný prehľad (4.1, 4.2) funguje bez zmeny.
+  - AK2: Po zvolení „Rok" sa zobrazí aktuálny rok (napríklad „2026") so šípkami na predchádzajúci a nasledujúci rok a súčet výdavkov za celý rok.
+  - AK3: Stĺpcový graf má 12 stĺpcov (jan – dec). Výška stĺpca zodpovedá súčtu výdavkov v mesiaci a stĺpec je rozdelený na farebné časti podľa kategórií. Kategórie majú rovnaké farby ako v kruhovom grafe.
+  - AK4: Mesiac bez výdavkov má nulový stĺpec, ostatné mesiace sa zobrazia normálne.
+  - AK5: Pod grafom je legenda kategórií, ktoré majú v roku aspoň jeden výdavok, zoradená od najväčšej sumy. Pri každej je ikona vo farbe kategórie, názov, ročná suma a percento z ročného súčtu.
+  - AK6: Keď v roku nie sú výdavky, namiesto grafu sa zobrazí text „V tomto roku nemáš žiadne výdavky" a súčet 0,00 €.
+  - AK7: Ročný súčet sa rovná súčtu súm v legende aj súčtu 12 mesačných súčtov.
+- Testy (unit testy: U7, U8):
+
+| ID | Overuje | Predpoklad | Kroky | Očakávaný výsledok |
+|---|---|---|---|---|
+| T4.3-1 | AK1 | – | Klepnúť na záložku Prehľad | Je zvolený „Mesiac", zobrazí sa mesačný prehľad ako doteraz |
+| T4.3-2 | AK2, AK3, AK7 | Čisté dáta, výdavky 2026: január Vybavenie 50 €, marec Doprava 20 € a Strava a doplnky 10 €, november Vybavenie 40 € | Prehľad → „Rok" | Zobrazí sa „2026", súčet 120,00 €. Stĺpce január, marec a november majú výšku 50, 30 a 40; marcový stĺpec má dve farebné časti (Doprava a Strava a doplnky) |
+| T4.3-3 | AK4 | Dáta z T4.3-2 | Pozrieť stĺpce február a december | Stĺpce sú nulové, graf má stále 12 mesiacov |
+| T4.3-4 | AK5, AK7 | Dáta z T4.3-2 | Pozrieť legendu pod grafom | Poradie: Vybavenie 90,00 € 75 %, Doprava 20,00 € 17 %, Strava a doplnky 10,00 € 8 %; súčet 120,00 € |
+| T4.3-5 | AK3 | Dáta z T4.3-2 | Porovnať farbu Vybavenia v ročnom grafe a v mesačnom kruhovom grafe za január | Farba je rovnaká |
+| T4.3-6 | AK2, AK6 | Dáta z T4.3-2 | V režime „Rok" šípka doľava (2025) → šípka doprava | 2025: text „V tomto roku nemáš žiadne výdavky" a 0,00 €; späť 2026: graf a 120,00 € |
+
 ---
 
 ## Testovanie
@@ -226,6 +247,8 @@ Každá user story má akceptačné kritériá (AK) a funkčné testy (T…), kt
 | U4 | `formatDate`, `todayString` | `"2026-11-03"`; dnešok | „03.11.2026"; dnešný dátum vo formáte RRRR-MM-DD | 1.2 |
 | U5 | `calcPercentages` | [6000, 3000, 1000]; [1000, 1000, 1000]; [] | [60, 30, 10]; [33, 33, 33]; [] | 4.2 |
 | U6 | `validateCategoryName` | `"   "`; `"Vybavenie"` pri existujúcej „vybavenie"; `"  Masáže  "` | chyba „prázdny"; chyba „duplicita"; platné „Masáže" | 2.2 |
+| U7 | `buildYearStacks` | riadky z T4.3-2 (mesiac, kategória, suma v centoch) | 12 položiek jan – dec; január [Vybavenie 5000], marec [Doprava 2000, Strava a doplnky 1000], február [] so súčtom 0; súčet všetkých mesiacov 12000 | 4.3 |
+| U8 | `sumByCategory` | riadky z T4.3-2; [] | [Vybavenie 9000, Doprava 2000, Strava a doplnky 1000] zoradené od najväčšej; [] | 4.3 |
 
 ### Záznam z testovania
 

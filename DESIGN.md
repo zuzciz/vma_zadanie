@@ -6,7 +6,7 @@ Tento dokument opisuje dátový model, rozhranie na prácu s dátami (API), štr
 
 **Cieľ:** mobilná aplikácia, v ktorej si športovec zapíše výdavok do 15 sekúnd a mesačný súčet podľa kategórií vidí do 2 klepnutí (initiative v `BACKLOG.md`).
 
-**V rozsahu:** user stories 1.1 – 4.2 z `BACKLOG.md` (zápis výdavku, kategórie, zoznam s úpravou a mazaním, mesačný prehľad s kruhovým grafom) a unit testy U1 – U6.
+**V rozsahu:** user stories 1.1 – 4.3 z `BACKLOG.md` (zápis výdavku, kategórie, zoznam s úpravou a mazaním, mesačný prehľad s kruhovým grafom, ročný prehľad so stĺpcovým grafom) a unit testy U1 – U8.
 
 **Mimo rozsahu:** všetko z časti „Mimo rozsahu" v `SPEC.md` (OCR, účty, rozpočty, export, mazanie kategórií…).
 
@@ -96,6 +96,8 @@ erDiagram
 | `Expense` | `id`, `amountCents`, `date`, `categoryId`, `note`, `createdAt` |
 | `ExpenseListItem` | `Expense` + `categoryName` (na zobrazenie v zozname) |
 | `CategoryTotal` | `categoryId`, `name`, `totalCents` (na graf a legendu) |
+| `MonthCategoryTotal` | `month` (RRRR-MM), `categoryId`, `name`, `totalCents` (súčet jednej kategórie v jednom mesiaci, pre ročný prehľad) |
+| `YearMonthStack` | `month` (RRRR-MM), `label` (skratka mesiaca, napríklad „máj"), `totalCents`, `segments: CategoryTotal[]` (jeden stĺpec ročného grafu) |
 
 ### Rozhodnutia v modeli
 
@@ -142,6 +144,7 @@ Parameter `month` je text vo formáte RRRR-MM (napríklad `"2026-11"`).
 |---|---|---|---|
 | `getMonthTotal(month)` | Vráti súčet výdavkov za vybraný mesiac | súčet v centoch (0, ak nie sú výdavky) | 4.1 |
 | `getTotalsByCategory(month)` | Vráti súčet výdavkov za mesiac zoskupený podľa kategórie, od najväčšieho. Obsahuje len kategórie s výdavkami. Tieto údaje slúžia na kruhový graf aj na legendu | `CategoryTotal[]` (prázdny zoznam, ak nie sú výdavky) | 4.2 |
+| `getYearTotals(year)` | Vráti súčty výdavkov za kalendárny rok zoskupené podľa mesiaca a kategórie (len dvojice s výdavkami), zoradené podľa mesiaca a `categoryId`. Parameter `year` je text RRRR (napríklad `"2026"`) | `MonthCategoryTotal[]` (prázdny zoznam, ak nie sú výdavky) | 4.3 |
 
 ### Pomocné funkcie (`src/utils/`)
 
@@ -156,6 +159,8 @@ Parameter `month` je text vo formáte RRRR-MM (napríklad `"2026-11"`).
 | `formatDate(date)`, `todayString()` | Zobrazenie dátumu ako DD.MM.RRRR a dnešný dátum ako RRRR-MM-DD | U4 |
 | `calcPercentages(amounts)` | Vypočíta percentá zo súm, zaokrúhlené na celé čísla | U5 |
 | `validateCategoryName(name, existing)` | Oreže medzery a skontroluje prázdny a duplicitný názov | U6 |
+| `buildYearStacks(year, rows)` | Z výsledku `getYearTotals` vytvorí presne 12 položiek `YearMonthStack` (január – december) aj pre mesiace bez výdavkov (prázdne `segments`, `totalCents` 0). Časti stĺpca sú zoradené podľa `categoryId` | U7 |
+| `sumByCategory(rows)` | Z výsledku `getYearTotals` spočíta ročné súčty kategórií pre legendu, zoradené od najväčšej sumy | U8 |
 
 ### Pravidlá validácie
 
@@ -175,6 +180,16 @@ Parameter `month` je text vo formáte RRRR-MM (napríklad `"2026-11"`).
 - **Farby:** Každá kategória má pevne priradenú farbu, aby bola rovnaká pri prepnutí mesiaca. Vlastné kategórie dostanú ďalšie farby z palety.
 - **Prázdny stav:** Podľa rozhodnutia v `SPEC.md` sa pri mesiaci bez výdavkov namiesto grafu zobrazí text „V tomto mesiaci nemáš žiadne výdavky".
 - **Prepínanie mesiacov:** Po zmene mesiaca sa graf aj mesačný súčet načítajú znova.
+
+## Stĺpcový graf (ročný prehľad)
+
+- **Knižnica:** react-native-gifted-charts, jej stĺpcový graf `BarChart` so skladanými stĺpcami (`stackData`).
+- **Zdroj údajov:** `getYearTotals(year)`, z ktorého pomocné funkcie `buildYearStacks` (stĺpce) a `sumByCategory` (legenda) pripravia údaje. Ročný súčet je súčet legendy.
+- **Komponent:** `YearBarChart` v `src/components/`. Dostane 12 stĺpcov a vykreslí graf. Popisy pod stĺpcami sú skratky mesiacov: jan, feb, mar, apr, máj, jún, júl, aug, sep, okt, nov, dec. Os Y ukazuje sumy v eurách (centy / 100). Celý graf sa zmestí na šírku obrazovky bez vodorovného posúvania.
+- **Farby:** každá časť stĺpca má farbu svojej kategórie (`getCategoryColor` zo `src/theme/`), takže farby sedia s kruhovým grafom.
+- **Legenda:** rovnaká podoba ako legenda kruhového grafu (ikona kategórie, názov, suma, percento z ročného súčtu, pruh s podielom). Spoločná časť sa vyčlení do komponentu `CategoryLegend`, ktorý použijú oba grafy.
+- **Prázdny stav:** ak v roku nie sú výdavky, namiesto grafu a legendy sa zobrazí text „V tomto roku nemáš žiadne výdavky".
+- **Prepínanie rokov:** šípky ‹ › menia rok o 1. Po zmene roka sa údaje načítajú znova a staré údaje sa nezobrazujú pod novým rokom.
 
 ## Vzhľad
 
@@ -209,7 +224,7 @@ Dolná lišta s dvoma záložkami:
 | Obrazovka | Účel | User stories |
 |---|---|---|
 | **Výdavky** (záložka) | Zoznam výdavkov od najnovšieho, tlačidlo „Pridať", prázdny stav „Zatiaľ nemáš žiadne výdavky" | 3.1 |
-| **Prehľad** (záložka) | Mesačný súčet, prepínanie mesiacov, kruhový graf rozdelenia výdavkov podľa kategórií s legendou (suma a percento) | 4.1, 4.2 |
+| **Prehľad** (záložka) | Prepínač „Mesiac" / „Rok" v hlavičke (predvolene „Mesiac"). Mesiac: mesačný súčet, prepínanie mesiacov, kruhový graf s legendou. Rok: ročný súčet, prepínanie rokov, stĺpcový graf po mesiacoch s legendou | 4.1, 4.2, 4.3 |
 | **Nový / upraviť výdavok** | Formulár so sumou, dátumom, kategóriou a poznámkou; pri úprave aj tlačidlo „Zmazať" s potvrdením | 1.1 – 1.3, 3.2, 3.3 |
 | **Nová kategória** | Dialóg alebo malá obrazovka s jedným poľom na názov | 2.2 |
 
@@ -225,6 +240,8 @@ Prechody: zo záložky Výdavky sa dá otvoriť formulár (nový alebo existujú
 | Dátum ako text RRRR-MM-DD | časová pečiatka v milisekundách | dá sa čítať, zoradiť aj filtrovať podľa mesiaca (`LIKE '2026-11-%'`) bez prepočtu časových pásiem |
 | Percentá sa počítajú v appke | počítať ich v SQL | jednoduchší dotaz, výpočet sa dá otestovať unit testom |
 | Kategórie sa nemažú | mazanie s presunom výdavkov do „Iné" | prvá verzia je jednoduchšia a nikdy nevznikne výdavok bez kategórie |
+| Ročný prehľad ako skladaný stĺpcový graf | vedľa seba stĺpce pre každú kategóriu, čiarový graf | jeden stĺpec na mesiac ukáže celkovú sumu aj podiel kategórií; pri 9 a viac kategóriách by stĺpce vedľa seba boli príliš úzke |
+| Ročný prehľad za kalendárny rok | sezóna (september – jún) | jednoduchšie prepínanie a filtrovanie podľa `date LIKE 'RRRR-%'`; sezóna je mimo rozsahu |
 
 ## Riziká
 
@@ -288,8 +305,10 @@ vma_zadanie/
 2. Pomocné funkcie v `src/utils/` spolu s unit testami U1 – U6. (Súbory: `src/utils/`.)
 3. Dátová vrstva pre kategórie a výdavky vrátane prehľadu (`getMonthTotal`, `getTotalsByCategory`). (Súbory: `src/repositories/`.)
 4. Formulár nového výdavku a zoznam výdavkov (epic 1, 2.1 a 3.1). (Súbory: `app/`, `src/components/`.)
-5. Úprava a mazanie výdavku (3.2, 3.3). (Súbory: `app/expense/`.)
+5. Úprava a mazanie výdavku (3.2, 3.3). (Súbory: `app/expense/`, `app/(tabs)/index.tsx`, `src/components/`.)
 6. Vlastné kategórie (2.2). (Súbory: `app/`, `src/components/`.)
 7. Prehľad za mesiac a podľa kategórií (epic 4). (Súbory: `app/(tabs)/`, `src/components/`.)
+
+8. Ročný prehľad so stĺpcovým grafom (4.3): typy `MonthCategoryTotal` a `YearMonthStack`, funkcia `getYearTotals`, pomocné funkcie `buildYearStacks` a `sumByCategory` s unit testami U7 a U8, komponenty `YearBarChart` a `CategoryLegend`, prepínač „Mesiac" / „Rok" na záložke Prehľad. (Súbory: `src/types/`, `src/repositories/`, `src/utils/`, `src/components/`, `app/(tabs)/prehlad.tsx`.)
 
 Každý krok je jeden beh pipeline `/implement DESIGN.md <číslo kroku>`. Beh implementuje len svoj krok, predchádzajúce kroky považuje za hotové a musí skončiť so zelenými príkazmi z tabuľky Príkazy. Po každom kroku sa ručne spustia funkčné testy k hotovým user stories z `BACKLOG.md`.
