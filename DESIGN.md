@@ -2,6 +2,16 @@
 
 Tento dokument opisuje dátový model, rozhranie na prácu s dátami (API), štruktúru projektu a spôsob testovania. Zatiaľ neobsahuje žiadny kód. Vychádza zo `SPEC.md` (vrátane časti Rozhodnutia) a `BACKLOG.md` (user stories, akceptačné kritériá a testy).
 
+## Cieľ a rozsah
+
+**Cieľ:** mobilná aplikácia, v ktorej si športovec zapíše výdavok do 15 sekúnd a mesačný súčet podľa kategórií vidí do 2 klepnutí (initiative v `BACKLOG.md`).
+
+**V rozsahu:** user stories 1.1 – 4.2 z `BACKLOG.md` (zápis výdavku, kategórie, zoznam s úpravou a mazaním, mesačný prehľad s kruhovým grafom) a unit testy U1 – U6.
+
+**Mimo rozsahu:** všetko z časti „Mimo rozsahu" v `SPEC.md` (OCR, účty, rozpočty, export, mazanie kategórií…).
+
+**Dotknuté súbory a moduly:** celý projekt podľa časti Štruktúra projektu. Pri každom kroku implementácie sú uvedené priečinky, ktorých sa krok týka.
+
 ## Prehľad architektúry
 
 Aplikácia nemá server. Všetko beží v telefóne a dáta sú uložené lokálne v SQLite. Vrstvy:
@@ -10,7 +20,7 @@ Aplikácia nemá server. Všetko beží v telefóne a dáta sú uložené lokál
 2. **Dátová vrstva** (repozitáre): jediné miesto, ktoré komunikuje s databázou. Obrazovky nikdy nepíšu SQL priamo.
 3. **Databáza** (SQLite cez expo-sqlite): ukladá výdavky a kategórie.
 
-Slovo „API" tu znamená funkcie dátovej vrstvy, ktoré volajú obrazovky. Nejde o internetové API.
+Slovo „API" tu znamená funkcie dátovej vrstvy, ktoré volajú obrazovky. Nejde o internetové API. Všetky funkcie dátovej vrstvy sú asynchrónne (vracajú `Promise`), lebo expo-sqlite pracuje asynchrónne. Pripojenie k databáze je jedno pre celú appku: funkcia `getDb()` v `src/db/` otvorí databázu `vydavky.db` (`openDatabaseAsync`) pri prvom volaní, spustí migrácie (časť Verzia databázy) a ďalej vracia to isté pripojenie.
 
 ```mermaid
 flowchart TD
@@ -207,8 +217,22 @@ Podrobný zoznam testov je v `BACKLOG.md`: funkčné testy pri každej user stor
 - **Funkčné testy:** ručne v telefóne cez Expo Go, podľa tabuliek pri user stories v `BACKLOG.md`. Každý test overuje akceptačné kritériá danej story.
 - **Nefunkčné testy:** overujú obmedzenia zo `SPEC.md` a ciele z initiative (offline, rýchlosť zápisu, zachovanie dát po aktualizácii).
 - **Unit testy:** Jest s predvoľbou `jest-expo` pre pomocné funkcie v `src/utils/`. Súbory testov sú v `src/utils/__tests__/` a spúšťajú sa príkazom `npx jest`.
-- **Kontrola kódu pred každým push:** `npx tsc --noEmit` (typová kontrola), `npx jest` (unit testy) a `npx expo lint`.
+- **Kontrola kódu pred každým push:** príkazy z tabuľky nižšie.
 - User story je hotová, keď prešli všetky jej testy. Výsledok sa zapíše do tabuľky „Záznam z testovania" v `BACKLOG.md`.
+
+### Príkazy (záväzné, používa ich aj implementer a verifier)
+
+Všetky sa spúšťajú z koreňa projektu.
+
+| Účel | Príkaz | Poznámka |
+|---|---|---|
+| Inštalácia závislostí | `npm install` | |
+| Unit testy | `npm test` | alias pre `jest` (predvoľba `jest-expo`), bez sledovania zmien |
+| Typová kontrola | `npm run typecheck` | alias pre `tsc --noEmit` |
+| Lint | `npm run lint` | alias pre `expo lint` |
+| Build (zostavenie JS balíka bez telefónu) | `npx expo export --platform android --output-dir /tmp/expo-export` | overí, že sa celá appka dá zostaviť; výstup sa necommituje |
+
+Funkčné testy T… a nefunkčné testy N… sa robia ručne v telefóne cez Expo Go (`npx expo start`), agenti ich nespúšťajú. Pri každom kroku implementácie musia prejsť všetky príkazy z tabuľky, ktoré v tom kroku už existujú.
 
 ## Štruktúra projektu
 
@@ -232,12 +256,14 @@ vma_zadanie/
 
 ## Poradie implementácie
 
-1. Založiť Expo projekt a vytvoriť databázu s tabuľkami a základnými kategóriami. Nastaviť Jest.
-2. Pomocné funkcie v `src/utils/` spolu s unit testami U1 – U6.
-3. Dátová vrstva pre kategórie a výdavky.
-4. Formulár nového výdavku a zoznam výdavkov (epic 1, 2.1 a 3.1).
-5. Úprava a mazanie výdavku (3.2, 3.3).
-6. Vlastné kategórie (2.2).
-7. Prehľad za mesiac a podľa kategórií (epic 4).
+1. Založiť Expo projekt a vytvoriť databázu s tabuľkami a základnými kategóriami. Nastaviť Jest a skripty z tabuľky Príkazy. (Súbory: koreň projektu, `app/`, `src/db/`, `src/types/`.)
+   - Najnovšia verzia Expo SDK, ktorú podporuje aktuálne Expo Go, šablóna s Expo Router a TypeScriptom. Ukážkové obrazovky zo šablóny sa nahradia dvoma záložkami Výdavky a Prehľad (zatiaľ len nadpis).
+   - Existujúce MD súbory a priečinok `.claude/` sa nesmú prepísať ani zmazať.
+2. Pomocné funkcie v `src/utils/` spolu s unit testami U1 – U6. (Súbory: `src/utils/`.)
+3. Dátová vrstva pre kategórie a výdavky vrátane prehľadu (`getMonthTotal`, `getTotalsByCategory`). (Súbory: `src/repositories/`.)
+4. Formulár nového výdavku a zoznam výdavkov (epic 1, 2.1 a 3.1). (Súbory: `app/`, `src/components/`.)
+5. Úprava a mazanie výdavku (3.2, 3.3). (Súbory: `app/expense/`.)
+6. Vlastné kategórie (2.2). (Súbory: `app/`, `src/components/`.)
+7. Prehľad za mesiac a podľa kategórií (epic 4). (Súbory: `app/(tabs)/`, `src/components/`.)
 
-Po každom kroku sa spustia funkčné testy k hotovým user stories z `BACKLOG.md`.
+Každý krok je jeden beh pipeline `/implement DESIGN.md <číslo kroku>`. Beh implementuje len svoj krok, predchádzajúce kroky považuje za hotové a musí skončiť so zelenými príkazmi z tabuľky Príkazy. Po každom kroku sa ručne spustia funkčné testy k hotovým user stories z `BACKLOG.md`.
