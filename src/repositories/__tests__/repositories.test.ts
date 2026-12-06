@@ -13,6 +13,7 @@ import {
   getExpenses,
   getMonthTotal,
   getTotalsByCategory,
+  getYearTotals,
   updateExpense,
 } from '..';
 
@@ -110,5 +111,27 @@ describe('prehľad', () => {
       { categoryId: 1, name: 'Vybavenie', totalCents: 1500 },
     ]);
     expect(totals.reduce((s, t) => s + t.totalCents, 0)).toBe(await getMonthTotal('2026-11'));
+  });
+});
+
+describe('ročný prehľad', () => {
+  it('prázdny rok vráti prázdny zoznam', async () => {
+    expect(await getYearTotals('2026')).toEqual([]);
+  });
+
+  it('zoskupí podľa mesiaca a kategórie, len vybraný rok', async () => {
+    await addExpense(5000, '2026-01-10', 1);
+    await addExpense(2000, '2026-03-05', 5);
+    await addExpense(1000, '2026-03-06', 7);
+    await addExpense(1000, '2026-03-07', 7);
+    await addExpense(4000, '2026-11-24', 1);
+    await addExpense(9999, '2025-12-31', 1);
+    await addExpense(9999, '2027-01-01', 1);
+    expect(await getYearTotals('2026')).toEqual([
+      { month: '2026-01', categoryId: 1, name: 'Vybavenie', totalCents: 5000 },
+      { month: '2026-03', categoryId: 5, name: 'Doprava', totalCents: 2000 },
+      { month: '2026-03', categoryId: 7, name: 'Strava a doplnky', totalCents: 2000 },
+      { month: '2026-11', categoryId: 1, name: 'Vybavenie', totalCents: 4000 },
+    ]);
   });
 });

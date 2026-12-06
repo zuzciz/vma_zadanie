@@ -6,7 +6,7 @@ Aplikácia vznikla z návrhu [DESIGN.md](../DESIGN.md) pomocou pipeline v `.clau
 - `.claude/agents/implementer.md`: implementer (model sonnet), píše kód podľa návrhu
 - `.claude/agents/verifier.md`: verifier (model opus), s čistým kontextom kontroluje diff voči návrhu, sám spúšťa testy a build
 
-Každý zo 7 krokov z časti „Poradie implementácie" bol jeden beh pipeline a jeden commit. Pri každom kroku je v samostatnom súbore popis zmeny (ako pull request), odchýlky od plánu, finálny Verification Report a log behov.
+Každý z 8 krokov z časti „Poradie implementácie" bol jeden beh pipeline a jeden commit. Pri každom kroku je v samostatnom súbore popis zmeny (ako pull request), odchýlky od plánu, finálny Verification Report a log behov.
 
 | Krok | Obsah | Commit | Verdikt verifiera | Kolá |
 |---|---|---|---|---|
@@ -18,12 +18,14 @@ Každý zo 7 krokov z časti „Poradie implementácie" bol jeden beh pipeline a
 | [5](krok-5.md) | Úprava a mazanie výdavku | `628a560` | PASS | 1 |
 | [6](krok-6.md) | Vlastné kategórie | `a1671ea` | PASS | 1 |
 | [7](krok-7.md) | Prehľad s kruhovým grafom | `5f7945d` | PASS | 1 |
+| – | Nový vzhľad (modrá paleta, športové ikony, karty) – mimo pipeline, zapísané v DESIGN.md „Vzhľad" | `bbe4bd1` | – | – |
+| [8](krok-8.md) | Ročný prehľad so stĺpcovým grafom (user story 4.3) | pozri `git log` | PASS | 1 |
 
 Žiadny krok sa nemusel vracať implementerovi ani architektovi.
 
 ## Stav po poslednom kroku
 
-- `npm test`: 6 suites, 32 testov OK
+- `npm test`: 7 suites, 39 testov OK
 - `npm run typecheck`, `npm run lint`: bez chýb
 - `npx expo export --platform android`: OK
 
